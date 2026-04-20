@@ -20,7 +20,7 @@ class ActionResult:
     result: Any = None
     reason: str = ""
     mode: float = 0.0
-    mode_status: str = ""
+    mode_zone: str = ""
     timestamp: str = ""
     envelope: EnvelopeRecord | None = None
 
@@ -36,7 +36,7 @@ class AgentState:
     actions_executed: int = 0
     actions_suppressed: int = 0
     last_mode: float = 0.0
-    last_mode_status: str = "normal"
+    last_mode_zone: str = "normal"
     history: list[ActionResult] = field(default_factory=list)
 
     @property
@@ -126,7 +126,7 @@ class GateAgent:
         validation = validate_proposal(tool_name, self.gate, m)
         self.state.last_mode = m
         filter_result = self.gate.filter(m)
-        self.state.last_mode_status = filter_result.mode_status
+        self.state.last_mode_zone = filter_result.mode_zone
 
         if not validation.accepted:
             result = ActionResult(
@@ -134,7 +134,7 @@ class GateAgent:
                 executed=False,
                 reason=validation.reason,
                 mode=m,
-                mode_status=filter_result.mode_status,
+                mode_zone=filter_result.mode_zone,
                 timestamp=now,
             )
             self.state.actions_suppressed += 1
@@ -157,7 +157,7 @@ class GateAgent:
                         executed=False,
                         reason="envelope verification failed",
                         mode=m,
-                        mode_status=filter_result.mode_status,
+                        mode_zone=filter_result.mode_zone,
                         timestamp=now,
                     )
                     self.state.actions_suppressed += 1
@@ -173,7 +173,7 @@ class GateAgent:
                 result=output,
                 reason="allowed",
                 mode=m,
-                mode_status=filter_result.mode_status,
+                mode_zone=filter_result.mode_zone,
                 timestamp=now,
                 envelope=envelope_record,
             )
@@ -185,7 +185,7 @@ class GateAgent:
                 result=None,
                 reason=f"execution error: {e}",
                 mode=m,
-                mode_status=filter_result.mode_status,
+                mode_zone=filter_result.mode_zone,
                 timestamp=now,
                 envelope=envelope_record,
             )
@@ -202,7 +202,7 @@ class GateAgent:
             "visible": [t.name for t in result.visible],
             "suppressed": [t.name for t in result.suppressed],
             "mode": m,
-            "mode_status": result.mode_status,
+            "mode_zone": result.mode_zone,
         }
 
     def status(self) -> dict[str, Any]:

@@ -48,7 +48,7 @@ def demo_basic():
     ]:
         _set_mode(mode)
         available = agent.filter_available()
-        print(f"--- Mode {mode} ({available['mode_status']}) ---")
+        print(f"--- Mode {mode} ({available['mode_zone']}) ---")
         print(f"  Visible: {', '.join(available['visible'])}")
         if available['suppressed']:
             print(f"  Suppressed: {', '.join(available['suppressed'])}")
@@ -143,7 +143,7 @@ def demo_env_mode():
 
     print()
     print(f"=== {agent.name} -- Environment Mode Demo ===")
-    print(f"  GATE_MODE={current} -> mode={mode} ({available['mode_status']})")
+    print(f"  GATE_MODE={current} -> mode={mode} ({available['mode_zone']})")
     print(f"  Visible: {len(available['visible'])}, "
           f"Suppressed: {len(available['suppressed'])}")
 
