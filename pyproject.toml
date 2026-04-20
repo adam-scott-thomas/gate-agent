@@ -1,0 +1,27 @@
+[project]
+name = "gate-agent"
+version = "0.1.0"
+description = "Autonomous agent runtime governed by Maelstrom Gate — eats its own dogfood"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+dependencies = [
+    "maelstrom-gate",
+    "gate-sdk",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+]
+server = [
+    "gate-server",
+]
+
+[project.scripts]
+gate-agent = "gate_agent.main:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
