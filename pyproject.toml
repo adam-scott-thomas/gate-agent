@@ -5,7 +5,7 @@ description = "Autonomous agent runtime governed by Maelstrom Gate — eats its 
 requires-python = ">=3.10"
 license = {text = "Apache-2.0"}
 dependencies = [
-    "gate-keeper>=1.0.0",
+    "gatekeeper-one>=1.0.0",
     "httpx>=0.27",
 ]
 
@@ -24,3 +24,6 @@ gate-agent = "gate_agent.main:main"
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["gate_agent*"]
