@@ -16,8 +16,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-from maelstrom_gate import Gate, Tool
-from maelstrom_gate.envelope import (
+from gatekeeper import Gate, Tool
+from gatekeeper.envelope import (
     AuthorizationEnvelope,
     build_envelope,
     verify_envelope,

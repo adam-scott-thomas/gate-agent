@@ -4,7 +4,7 @@
 [![tests](https://img.shields.io/badge/tests-52_passing-brightgreen)]()
 [![license](https://img.shields.io/badge/license-Apache_2.0-green)]()
 
-> Full agent runtime for Maelstrom Gate. Self-dogfooding — the agent governs
+> Full agent runtime for Gatekeeper. Self-dogfooding — the agent governs
 > itself.
 
 `gate-pilot` is the minimal reference loop. `gate-agent` is the complete
@@ -90,8 +90,8 @@ pytest tests/
 
 ## How it fits
 
-Layer 3 (runtime) in [Maelstrom Gate](https://github.com/adam-scott-thomas/maelstrom-gate).
-Depends on `maelstrom-gate`, `gate-sdk`, `httpx`. Optional `server` extra wires
+Layer 3 (runtime) in [Gatekeeper](https://github.com/adam-scott-thomas/gate-keeper).
+Depends on `gate-keeper` and `httpx`. Optional `server` extra wires
 `gate-server` for remote gate backends.
 
 `gate-agent` is the thing you'd actually embed in a real autonomous system.

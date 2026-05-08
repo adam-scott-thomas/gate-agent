@@ -5,8 +5,7 @@ description = "Autonomous agent runtime governed by Maelstrom Gate — eats its 
 requires-python = ">=3.10"
 license = {text = "Apache-2.0"}
 dependencies = [
-    "maelstrom-gate",
-    "gate-sdk",
+    "gate-keeper>=1.0.0",
     "httpx>=0.27",
 ]
 

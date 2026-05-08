@@ -5,8 +5,8 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Callable
 
-from maelstrom_gate import Gate, Tool
-from maelstrom_gate.ingress import validate_proposal
+from gatekeeper import Gate, Tool
+from gatekeeper.ingress import validate_proposal
 
 from gate_agent.tools import ToolRegistry, AgentTool
 from gate_agent.envelope_auth import EnvelopeAuth, EnvelopeRecord
@@ -47,7 +47,7 @@ class AgentState:
 
 
 class GateAgent:
-    """Autonomous agent that self-governs using Maelstrom Gate.
+    """Autonomous agent that self-governs using Gatekeeper.
 
     Every action goes through the gate:
     1. Check if tool is suppressed at current mode

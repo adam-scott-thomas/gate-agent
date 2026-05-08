@@ -1,4 +1,4 @@
-"""gate-agent — Autonomous agent runtime governed by Maelstrom Gate.
+"""gate-agent — Autonomous agent runtime governed by Gatekeeper.
 
 An agent that self-governs: registers its own tools, checks mode before
 acting, builds envelopes for authorized actions, and respects suppression.
@@ -15,7 +15,7 @@ acting, builds envelopes for authorized actions, and respects suppression.
     result = agent.act("deploy", branch="main")
     # -> GateActionResult(executed=False, reason="suppressed at mode 0.85")
 
-Layer 3 — depends on gate-core, gate-sdk, gate-server.
+Layer 3 — depends on maelstrom-gate.
 Created by Creator 2.
 """
 
